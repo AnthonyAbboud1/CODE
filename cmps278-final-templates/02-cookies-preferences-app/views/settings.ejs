@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>">
+<head>
+  <meta charset="UTF-8">
+  <title>Settings</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="theme-<%= theme %>">
+  <main class="container">
+    <a href="/">← Back Home</a>
+    <h1>Preferences</h1>
+    <% if (error) { %><p class="error-banner">Invalid preference selection.</p><% } %>
+
+    <form action="/settings" method="POST">
+      <label>Theme:
+        <select name="theme">
+          <option value="light" <%= theme === 'light' ? 'selected' : '' %>>Light</option>
+          <option value="dark" <%= theme === 'dark' ? 'selected' : '' %>>Dark</option>
+        </select>
+      </label>
+      <label>Language:
+        <select name="lang">
+          <option value="en" <%= lang === 'en' ? 'selected' : '' %>>English</option>
+          <option value="fr" <%= lang === 'fr' ? 'selected' : '' %>>French</option>
+          <option value="ar" <%= lang === 'ar' ? 'selected' : '' %>>Arabic</option>
+        </select>
+      </label>
+      <label>Remember:
+        <select name="remember">
+          <option value="session">Session only</option>
+          <option value="30days">30 days</option>
+        </select>
+      </label>
+      <button type="submit">Save</button>
+    </form>
+
+    <form action="/settings/reset" method="POST" style="margin-top: 1rem;">
+      <button type="submit">Reset Cookies</button>
+    </form>
+  </main>
+</body>
+</html>

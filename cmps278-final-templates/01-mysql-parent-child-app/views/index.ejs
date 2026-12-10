@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Projects | Parent-Child CRUD</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Projects (Parent-Child MySQL CRUD)</h1>
+    <% if (error) { %><p class="error-banner"><%= error %></p><% } %>
+
+    <form action="/projects" method="POST" class="row-form">
+      <input type="text" name="title" placeholder="Project title" required maxlength="80">
+      <button type="submit">Create Project</button>
+    </form>
+
+    <ul>
+      <% for (const p of projects) { %>
+        <li>
+          <a href="/projects/<%= p.id %>"><strong><%= p.title %></strong></a>
+          — Status: <code><%= p.status %></code> (<%= p.log_count %> logs)
+        </li>
+      <% } %>
+    </ul>
+  </main>
+</body>
+</html>

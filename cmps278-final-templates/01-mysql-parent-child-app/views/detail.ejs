@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= project.title %> | Details</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container">
+    <a href="/">← Back to Projects</a>
+    <h1><%= project.title %></h1>
+    <p>Status: <strong><%= project.status %></strong></p>
+
+    <div class="actions">
+      <% if (project.status !== 'completed') { %>
+        <form action="/projects/<%= project.id %>/advance" method="POST" style="display:inline">
+          <button type="submit">Advance Status</button>
+        </form>
+      <% } %>
+      <form action="/projects/<%= project.id %>/delete" method="POST" style="display:inline">
+        <button type="submit" class="danger">Delete Project</button>
+      </form>
+    </div>
+
+    <h2>Activity Logs</h2>
+    <ul>
+      <% for (const log of logs) { %>
+        <li><%= log.action %> <small>(<%= new Date(log.created_at).toLocaleString() %>)</small></li>
+      <% } %>
+    </ul>
+  </main>
+</body>
+</html>

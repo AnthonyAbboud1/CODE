@@ -1,0 +1,7 @@
+body { font-family: system-ui, sans-serif; margin: 0; padding: 2rem; }
+body.theme-light { background: #f6f7f9; color: #1f2937; }
+body.theme-dark { background: #111827; color: #f9fafb; }
+.container { max-width: 640px; margin: 0 auto; padding: 1.5rem; border-radius: 8px; border: 1px solid #cbd5e1; }
+.error-banner { background: #fee2e2; color: #991b1b; padding: 0.75rem; border-radius: 6px; }
+label { display: block; margin-bottom: 0.75rem; }
+button { padding: 0.5rem 1rem; background: #2563eb; color: #fff; border: none; border-radius: 6px; cursor: pointer; }

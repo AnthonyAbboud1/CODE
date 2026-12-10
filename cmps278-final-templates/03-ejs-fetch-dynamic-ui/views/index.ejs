@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hybrid SSR + Fetch UI</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Tasks (EJS + Async Fetch)</h1>
+    <p id="error-banner" class="error-banner" hidden></p>
+
+    <form id="task-form" class="row-form">
+      <input id="task-title" type="text" name="title" placeholder="New task..." required maxlength="80">
+      <button type="submit">Add Task</button>
+    </form>
+
+    <ul id="task-list">
+      <% for (const task of tasks) { %>
+        <li data-id="<%= task.id %>" class="<%= task.done ? 'done' : '' %>">
+          <span class="task-title"><%= task.title %></span>
+          <div>
+            <button type="button" data-toggle="<%= task.id %>"><%= task.done ? 'Undo' : 'Done' %></button>
+            <button type="button" class="danger" data-delete="<%= task.id %>">Delete</button>
+          </div>
+        </li>
+      <% } %>
+    </ul>
+  </main>
+  <script src="/script.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-// TODO: Modify for exam (swap in your domain validation & business rules)
+
 function validateItemInput(data) {
   const title = typeof data.title === 'string' ? data.title.trim() : '';
   const category = typeof data.category === 'string' ? data.category.trim() : '';

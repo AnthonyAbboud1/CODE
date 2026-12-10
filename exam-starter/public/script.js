@@ -1,4 +1,4 @@
-// TODO: Modify for exam (API endpoints and DOM selectors)
+
 const apiError = document.getElementById('api-error');
 
 function showError(message) {
@@ -7,7 +7,7 @@ function showError(message) {
   apiError.hidden = !message;
 }
 
-// 1. DELETE item on index.ejs
+
 const itemsList = document.getElementById('items-list');
 if (itemsList) {
   itemsList.addEventListener('click', async e => {
@@ -28,7 +28,7 @@ if (itemsList) {
   });
 }
 
-// 2. PATCH status toggle on detail.ejs
+
 const toggleBtn = document.getElementById('toggle-status-btn');
 if (toggleBtn) {
   toggleBtn.addEventListener('click', async () => {
@@ -46,7 +46,7 @@ if (toggleBtn) {
   });
 }
 
-// 3. POST new sub-item on detail.ejs
+
 const subItemForm = document.getElementById('sub-item-form');
 if (subItemForm) {
   subItemForm.addEventListener('submit', async e => {

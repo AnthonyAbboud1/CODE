@@ -1,4 +1,4 @@
-// TODO: Modify for exam (update database config if needed)
+
 require('dotenv').config();
 const mysql = require('mysql2/promise');
 

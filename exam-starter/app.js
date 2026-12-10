@@ -1,4 +1,4 @@
-// TODO: Modify for exam (routes, table names, and validation)
+
 require('dotenv').config();
 const express = require('express');
 const path = require('node:path');
@@ -9,7 +9,7 @@ const { validateItemInput, computeSummary } = require('./lib/logic');
 const app = express();
 const port = Number(process.env.PORT || 3000);
 
-// 1. Middleware in proper order
+
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.use(express.static(path.join(__dirname, 'public')));
@@ -17,15 +17,14 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(cookieParser());
 
-// 2. Global middleware exposing cookie preferences to all EJS views
+
 app.use((req, res, next) => {
   res.locals.theme = req.cookies.theme === 'dark' ? 'dark' : 'light';
   res.locals.filter = req.cookies.filter || 'all';
   next();
 });
 
-// 3. SSR + Form Redirect Routes
-// TODO: Modify for exam (change table/column names)
+
 app.get('/', async (req, res, next) => {
   try {
     const activeFilter = req.query.status || res.locals.filter;
@@ -90,8 +89,7 @@ app.get('/items/:id', async (req, res, next) => {
   }
 });
 
-// 4. REST JSON API Routes (for dynamic fetch UI)
-// TODO: Modify for exam (API endpoints and JSON payloads)
+
 app.post('/api/items/:id/sub-items', async (req, res, next) => {
   const note = typeof req.body.note === 'string' ? req.body.note.trim() : '';
   const value = Number(req.body.value || 0);
@@ -135,7 +133,7 @@ app.delete('/api/items/:id', async (req, res, next) => {
   }
 });
 
-// 5. Centralized Error Handler
+
 app.use((req, res) => {
   if (req.path.startsWith('/api/')) return res.status(404).json({ error: 'API route not found.' });
   res.status(404).render('error', { message: 'Page not found.' });

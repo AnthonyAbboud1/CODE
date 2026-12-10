@@ -1,4 +1,4 @@
--- TODO: Modify for exam (database name, tables, columns, and seed data)
+
 CREATE DATABASE IF NOT EXISTS exam_db;
 USE exam_db;
 
@@ -22,7 +22,7 @@ CREATE TABLE sub_items (
   FOREIGN KEY (item_id) REFERENCES items(id) ON DELETE CASCADE
 );
 
--- Seed data so the app renders real data immediately on first run
+
 INSERT INTO items (title, category, status) VALUES
   ('Study Express & EJS', 'Coursework', 'active'),
   ('Build MySQL Schema', 'Database', 'completed'),

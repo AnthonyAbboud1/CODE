@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exam Starter</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="<%= theme === 'dark' ? 'dark' : '' %>">
+  <main class="container">
+    <header class="top-bar">
+      <h1>Exam Starter</h1>
+      <!-- Cookie-backed theme & filter toggle -->
+      <form action="/preferences" method="POST" class="inline-form">
+        <input type="hidden" name="theme" value="<%= theme === 'dark' ? 'light' : 'dark' %>">
+        <select name="filter">
+          <option value="all" <%= activeFilter === 'all' ? 'selected' : '' %>>All</option>
+          <option value="active" <%= activeFilter === 'active' ? 'selected' : '' %>>Active</option>
+          <option value="completed" <%= activeFilter === 'completed' ? 'selected' : '' %>>Completed</option>
+        </select>
+        <button type="submit">Toggle Theme & Filter</button>
+      </form>
+    </header>
+
+    <% if (error) { %>
+      <p class="error-banner"><%= error %></p>
+    <% } %>
+    <p id="api-error" class="error-banner" hidden></p>
+
+    <!-- TODO: Modify for exam (form fields) -->
+    <form action="/items" method="POST" class="row-form">
+      <input type="text" name="title" placeholder="Item title" required>
+      <input type="text" name="category" placeholder="Category (optional)">
+      <button type="submit">Add Item</button>
+    </form>
+
+    <ul id="items-list">
+      <% items.forEach(item => { %>
+        <li data-item-id="<%= item.id %>">
+          <div>
+            <a href="/items/<%= item.id %>"><strong><%= item.title %></strong></a>
+            <small>(<%= item.category || 'General' %> — <%= item.status %>)</small>
+          </div>
+          <button type="button" class="danger delete-item-btn" data-id="<%= item.id %>">Delete</button>
+        </li>
+      <% }) %>
+    </ul>
+  </main>
+  <script src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= item.title %> | Details</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="<%= theme === 'dark' ? 'dark' : '' %>">
+  <main class="container">
+    <a href="/">← Back to all items</a>
+    <h1><%= item.title %></h1>
+    <p>
+      Category: <strong><%= item.category || 'General' %></strong> |
+      Status: <strong id="item-status"><%= item.status %></strong> |
+      Sub-items: <strong><%= summary.count %></strong> (Total value: <strong><%= summary.totalValue %></strong>)
+    </p>
+
+    <button type="button" id="toggle-status-btn" data-id="<%= item.id %>">Toggle Status</button>
+
+    <p id="api-error" class="error-banner" hidden></p>
+
+    <h2>Add Sub-Item (Async Fetch)</h2>
+    <form id="sub-item-form" data-item-id="<%= item.id %>" class="row-form">
+      <input type="text" id="sub-note" placeholder="Note..." required>
+      <input type="number" id="sub-value" placeholder="Value" value="0">
+      <button type="submit">Add Sub-Item</button>
+    </form>
+
+    <ul id="sub-items-list">
+      <% subItems.forEach(sub => { %>
+        <li><%= sub.note %> (Value: <%= sub.value %>)</li>
+      <% }) %>
+    </ul>
+  </main>
+  <script src="/script.js"></script>
+</body>
+</html>
